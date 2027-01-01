@@ -1,0 +1,23 @@
+# Hostinger / LiteSpeed / Apache. Shopify and WordPress load embed.js from another
+# domain, and browsers block that unless these CORS headers are present.
+<IfModule mod_headers.c>
+  Header always set Access-Control-Allow-Origin "*"
+  Header always set Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+  Header always set Access-Control-Allow-Headers "*"
+  Header always set Cross-Origin-Resource-Policy "cross-origin"
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType text/javascript .js
+  AddType application/javascript .mjs
+  AddType model/stl .stl
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+</IfModule>
+
+# ES modules fail in some browsers if the host sends application/x-javascript.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|mjs)$">
+    Header always set Content-Type "text/javascript; charset=utf-8"
+  </FilesMatch>
+</IfModule>

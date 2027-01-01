@@ -1,0 +1,20 @@
+{
+  "name": "diamond-configurator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --config vite.embed.config.js && node -e \"const fs=require('fs'); fs.copyFileSync('public/.htaccess','dist/.htaccess'); for (const f of fs.readdirSync('dist/assets')) if (f.startsWith('embed-')) fs.unlinkSync('dist/assets/'+f);\"",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.188.0",
+    "three-mesh-bvh": "^0.8.3",
+    "vite": "^8.4.6"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^5.9.3"
+  }
+}

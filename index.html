@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diamond Configurator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Your memorial diamond</p>
+          <h1>Build Your Perfect Diamond</h1>
+          <p class="lede">Choose color, cut, and carat. See your diamond update instantly.</p>
+        </div>
+      </header>
+
+      <div class="studio">
+        <section class="viewer-card" aria-label="3D diamond preview">
+          <div id="viewer" class="viewer">
+            <div id="viewer-status" class="viewer-status">Loading 3D diamond…</div>
+          </div>
+          <div class="viewer-meta">
+            <p id="viewer-caption" class="viewer-caption">Round Cut • White • <span class="viewer-caption-size">0.10 ct · 3.0 mm</span></p>
+            <p class="viewer-hint">Drag to Rotate</p>
+          </div>
+        </section>
+
+        <section class="configurator" aria-label="Diamond options">
+          <div class="panel" data-panel="color">
+            <div class="panel-head">
+              <div class="panel-title">
+                <span class="step">1</span>
+                <h2>Color : <span id="color-title" class="panel-value">White</span></h2>
+              </div>
+            </div>
+            <div id="color-options" class="option-row"></div>
+          </div>
+
+          <div class="panel" data-panel="cut">
+            <div class="panel-head">
+              <div class="panel-title">
+                <span class="step">2</span>
+                <h2>Cut : <span id="cut-title" class="panel-value">Round</span></h2>
+              </div>
+            </div>
+            <div id="cut-options" class="option-row"></div>
+          </div>
+
+          <div class="panel" data-panel="size">
+            <div class="panel-head">
+              <div class="panel-title">
+                <span class="step">3</span>
+                <h2>Carat (Size) : <span id="size-title" class="panel-value">0.10 ct (3.0 mm)</span></h2>
+              </div>
+            </div>
+            <div id="size-options" class="option-row size-row"></div>
+          </div>
+
+          <section class="panel summary" aria-label="Your diamond summary">
+            <div class="summary-price">
+              <p id="price" class="price">$355</p>
+            </div>
+            <div class="summary-picks">
+              <div class="pick">
+                <div id="summary-color-icon" class="pick-icon"></div>
+                <div class="pick-copy">
+                  <strong id="summary-color">White</strong>
+                  <span>Color</span>
+                </div>
+              </div>
+              <div class="pick">
+                <div id="summary-cut-icon" class="pick-icon line"></div>
+                <div class="pick-copy">
+                  <strong id="summary-cut">Round</strong>
+                  <span>Cut</span>
+                </div>
+              </div>
+              <div class="pick">
+                <div class="pick-copy">
+                  <strong id="summary-size">0.10 ct · 3.0 mm</strong>
+                  <span>Carat</span>
+                </div>
+              </div>
+            </div>
+            <div class="summary-actions">
+              <button id="reset-btn" class="btn btn-reset" type="button" aria-label="Reset" title="Reset" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 5v5h5"/></svg>
+                <span class="btn-label">Reset</span>
+              </button>
+              <button id="inquiry-btn" class="btn btn-inquiry" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4.1A8 8 0 1 1 20 12Z"/><path d="M9.4 9.2c.3 1.4 1.2 2.6 2.4 3.5 1.1.8 2.3 1.2 3.5 1.3"/></svg>
+                Inquiry Now
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+
+        </section>
+      </div>
+
+      <section class="price-table-panel" aria-label="Memorial diamond prices">
+        <div class="price-table-head">
+          <h2>Memorial diamond prices</h2>
+          <p id="price-table-match" class="price-table-match">Round · White · 0.10 ct</p>
+        </div>
+        <p class="price-table-swipe">Swipe sideways to see every price</p>
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th scope="col">Carat</th>
+                <th scope="col" data-column="white">White</th>
+                <th scope="col" data-column="blue">Blue</th>
+                <th scope="col" data-column="green">Green</th>
+                <th scope="col" data-column="yellow">Yellow</th>
+                <th scope="col" data-column="pink">Pink</th>
+                <th scope="col" data-column="purple">Purple</th>
+                <th scope="col" data-column="black">Black</th>
+              </tr>
+            </thead>
+            <tbody id="price-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
