@@ -4,3 +4,4 @@ export const context = {
   assetBase: '',
   embedded: false,
 };
+ 
