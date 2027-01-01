@@ -194,6 +194,7 @@ const sizeOptions = root.querySelector('#size-options');
 const viewerStatus = root.querySelector('#viewer-status');
 const priceTableBody = root.querySelector('#price-table-body');
 const priceTableMatch = root.querySelector('#price-table-match');
+const priceTableTitle = root.querySelector('#price-table-title');
 const summaryPrice = root.querySelector('#price');
 
 const PRICE_COLUMNS = COLORS.map((color) => ({
@@ -213,6 +214,17 @@ function mmText(size) {
 
 function sizeText(size) {
   return `${size.label} · ${mmText(size)}`;
+}
+
+function summaryTitle() {
+  return `${state.size.carat.toFixed(2)} CT ${state.color.name} ${state.cut.name} Diamond`;
+}
+
+function summaryCutPx(carat) {
+  const min = Math.cbrt(0.1);
+  const max = Math.cbrt(5);
+  const t = Math.min(1, Math.max(0, (Math.cbrt(carat) - min) / (max - min)));
+  return Math.round(20 + t * 16);
 }
 
 function money(value) {
@@ -245,6 +257,15 @@ function gemMarkup(color, size = 48) {
 
 function cutIcon(cut) {
   return `<span class="cut-icon"><img class="cut-face" src="${cutIconSrc(cut.icon)}" width="42" height="42" alt="" /></span>`;
+}
+
+function summaryCutFill(color) {
+  return color.id === 'white' ? '#6b7280' : color.mid;
+}
+
+function summaryCutIcon(cut, color) {
+  const src = cutIconSrc(cut.icon);
+  return `<span class="cut-icon cut-icon-filled" style="--cut-src:url('${src}'); --cut-fill:${summaryCutFill(color)}"></span>`;
 }
 
 /** Build the option buttons once. Later changes only update which one is selected. */
@@ -283,9 +304,8 @@ function renderOptions() {
 }
 function renderSummary() {
   root.querySelector('#price').textContent = money(currentPrice());
-  root.querySelector('#summary-color').textContent = state.color.name;
-  root.querySelector('#summary-cut').textContent = state.cut.name;
-  root.querySelector('#summary-size').textContent = sizeText(state.size);
+  root.querySelector('#summary-title').textContent = summaryTitle();
+  root.querySelector('#summary-size').textContent = `(${mmText(state.size)})`;
   root.querySelector('#color-title').textContent = state.color.name;
   root.querySelector('#cut-title').textContent = state.cut.name;
   root.querySelector('#size-title').textContent = `${state.size.carat.toFixed(2)} ct (${mmText(state.size)})`;
@@ -294,8 +314,9 @@ function renderSummary() {
   size.className = 'viewer-caption-size';
   size.textContent = sizeText(state.size);
   caption.replaceChildren(`${state.cut.name} Cut • ${state.color.name} • `, size);
-  root.querySelector('#summary-color-icon').innerHTML = gemMarkup(state.color, 32);
-  root.querySelector('#summary-cut-icon').innerHTML = cutIcon(state.cut);
+  const summaryIcon = root.querySelector('#summary-cut-icon');
+  summaryIcon.innerHTML = summaryCutIcon(state.cut, state.color);
+  summaryIcon.style.setProperty('--summary-cut-size', `${summaryCutPx(state.size.carat)}px`);
 }
 
 function buildPriceTable() {
@@ -332,7 +353,8 @@ function renderPriceTable() {
     }
   }
 
-  priceTableMatch.textContent = `${preview.cut.name} · ${preview.color.name} · ${preview.size.carat.toFixed(2)} ct · ${money(priceForSize(preview.size, preview.cut, preview.color))}`;
+  priceTableTitle.textContent = `${preview.cut.name} Memorial diamond prices`;
+  priceTableMatch.textContent = `${preview.color.name} · ${preview.size.carat.toFixed(2)} ct · ${money(priceForSize(preview.size, preview.cut, preview.color))}`;
   keepMatchVisible();
 }
 
@@ -519,6 +541,13 @@ function reportHeightToParent() {
   window.addEventListener('load', sendHeight);
   window.addEventListener('resize', sendHeight);
 }
+
+const inquiryIcon = root.querySelector('.btn-inquiry-icon');
+if (inquiryIcon) inquiryIcon.src = `${assetBase}/icons/inquiry.png`;
+const resetIcon = root.querySelector('.btn-reset-icon');
+if (resetIcon) resetIcon.src = `${assetBase}/icons/reset.png`;
+const rotateIcon = root.querySelector('.viewer-hint-icon');
+if (rotateIcon) rotateIcon.style.setProperty('--rotate-src', `url('${assetBase}/icons/rotate-orbit.png')`);
 
 buildOptions();
 buildPriceTable();
